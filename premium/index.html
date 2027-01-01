@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FarGo Premium — Download the App</title>
+    <meta
+      name="description"
+      content="Download FarGo Premium for Android — live classes, past papers, tutorials and weekly progress in one beautifully simple app."
+    />
+    <meta name="theme-color" content="#0a1024" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <style>
+      :root {
+        --bg: #070b18;
+        --bg-2: #0d1430;
+        --ink: #f4f6ff;
+        --muted: #a8b0d4;
+        --gold: #ffcf72;
+        --gold-2: #f5a524;
+        --gold-3: #ffe9b0;
+        --card: rgba(255, 255, 255, 0.055);
+        --line: rgba(255, 255, 255, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a { color: inherit; }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(900px 600px at 15% -10%, rgba(82, 96, 255, 0.32), transparent 60%),
+          radial-gradient(800px 620px at 110% 5%, rgba(255, 176, 50, 0.22), transparent 60%),
+          radial-gradient(700px 500px at 50% 115%, rgba(30, 120, 255, 0.22), transparent 60%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+      }
+      .noise {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.35;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+        pointer-events: none;
+      }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 60px; }
+
+      header.top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 0 30px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      }
+      .brand-name {
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        font-size: 15px;
+      }
+      .brand-sub {
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .legal-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+      .legal-links a { text-decoration: none; }
+      .legal-links a:hover { color: var(--gold); }
+
+      .hero {
+        text-align: center;
+        padding: 22px 10px 10px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 207, 114, 0.45);
+        background: linear-gradient(135deg, rgba(255, 207, 114, 0.2), rgba(245, 165, 36, 0.08));
+        color: var(--gold-3);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        box-shadow: 0 0 30px rgba(245, 165, 36, 0.18);
+      }
+      .badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 12px var(--gold);
+      }
+
+      h1 {
+        margin: 20px auto 12px;
+        font-size: clamp(40px, 8vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        font-weight: 850;
+      }
+      h1 .shine {
+        background: linear-gradient(100deg, #fff3d0 0%, #ffcf72 32%, #f5a524 55%, #ffe9b0 78%, #ffcf72 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shine 6s linear infinite;
+        filter: drop-shadow(0 6px 26px rgba(245, 165, 36, 0.28));
+      }
+      @keyframes shine {
+        to { background-position: 200% center; }
+      }
+      .lede {
+        max-width: 620px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: clamp(16px, 2.2vw, 19px);
+      }
+
+      .app-showcase {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        margin: 34px auto 0;
+      }
+      .app-icon {
+        position: relative;
+        width: 112px;
+        height: 112px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(255, 255, 255, 0.16),
+          0 0 70px rgba(245, 165, 36, 0.22);
+        animation: float 5s ease-in-out infinite;
+      }
+      .app-icon img { width: 100%; height: 100%; display: block; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+
+      .cta-row { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .btn-gold {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 19px 38px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: 0.01em;
+        color: #1c1200;
+        background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold) 35%, var(--gold-2) 100%);
+        box-shadow:
+          0 18px 45px rgba(245, 165, 36, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75),
+          inset 0 -2px 0 rgba(160, 90, 0, 0.25);
+        overflow: hidden;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        min-width: 280px;
+      }
+      .btn-gold svg { flex: 0 0 auto; }
+      .btn-gold:hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow:
+          0 24px 60px rgba(245, 165, 36, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+      .btn-gold:active { transform: translateY(0) scale(0.99); }
+      .btn-gold::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 70%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+        transform: skewX(-18deg);
+        animation: sweep 3.8s ease-in-out infinite;
+      }
+      @keyframes sweep {
+        0% { left: -120%; }
+        55% { left: 140%; }
+        100% { left: 140%; }
+      }
+      .btn-meta {
+        font-size: 12.5px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+      }
+      .btn-meta strong { color: var(--gold-3); font-weight: 700; }
+
+      .trust {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 22px;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .trust span { display: inline-flex; align-items: center; gap: 7px; }
+      .trust svg { color: #6ee7a8; }
+
+      .divider {
+        height: 1px;
+        margin: 56px auto 40px;
+        max-width: 760px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .feature {
+        padding: 24px 22px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .feature:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 207, 114, 0.4);
+        background: rgba(255, 255, 255, 0.075);
+      }
+      .feature .ico {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 14px;
+        background: linear-gradient(135deg, rgba(255, 207, 114, 0.22), rgba(245, 165, 36, 0.08));
+        border: 1px solid rgba(255, 207, 114, 0.3);
+        color: var(--gold);
+      }
+      .feature h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -0.01em; }
+      .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+      .steps {
+        margin-top: 40px;
+        padding: 28px clamp(20px, 4vw, 38px);
+        border-radius: 24px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+        border: 1px solid var(--line);
+      }
+      .steps h2 {
+        margin: 0 0 20px;
+        font-size: 13px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--gold-3);
+        text-align: center;
+      }
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 20px;
+      }
+      .step { display: flex; gap: 14px; align-items: flex-start; }
+      .step-num {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #1c1200;
+        background: linear-gradient(135deg, var(--gold-3), var(--gold-2));
+        box-shadow: 0 6px 18px rgba(245, 165, 36, 0.3);
+      }
+      .step h4 { margin: 3px 0 4px; font-size: 15px; }
+      .step p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+      .premium-note {
+        margin-top: 40px;
+        text-align: center;
+        padding: 30px 24px;
+        border-radius: 24px;
+        background:
+          radial-gradient(500px 180px at 50% 0%, rgba(255, 207, 114, 0.18), transparent 70%),
+          linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 207, 114, 0.28);
+      }
+      .premium-note h2 {
+        margin: 0 0 8px;
+        font-size: clamp(22px, 4vw, 30px);
+        letter-spacing: -0.02em;
+      }
+      .premium-note h2 .shine {
+        background: linear-gradient(100deg, #fff3d0, #ffcf72, #f5a524, #ffe9b0, #ffcf72);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shine 6s linear infinite;
+      }
+      .premium-note p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 14.5px; }
+
+      footer.foot {
+        margin-top: 54px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      footer.foot nav { display: flex; flex-wrap: wrap; gap: 16px; }
+      footer.foot a { text-decoration: none; }
+      footer.foot a:hover { color: var(--gold); }
+
+      @media (max-width: 620px) {
+        .legal-links { display: none; }
+        header.top { padding-bottom: 14px; }
+        .hero { padding-top: 12px; }
+        .btn-gold { width: 100%; padding: 18px 22px; font-size: 17px; }
+        .cta-row { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="index.html" aria-label="FarGo Premium home">
+          <img src="icon.png" alt="FarGo icon" />
+          <span>
+            <span class="brand-name">FARGO</span><br />
+            <span class="brand-sub">Premium</span>
+          </span>
+        </a>
+        <nav class="legal-links" aria-label="Legal">
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms</a>
+          <a href="../delete-account.html">Delete account</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <span class="badge"><span class="dot"></span>Premium Edition</span>
+          <h1>Study Smarter.<br /><span class="shine">FarGo Premium.</span></h1>
+          <p class="lede">
+            Live classes, past papers, complete tutorials and weekly progress —
+            all in one beautifully simple app made for Ethiopian students.
+          </p>
+
+          <div class="app-showcase">
+            <div class="app-icon">
+              <img src="icon.png" alt="FarGo Premium app icon" />
+            </div>
+
+            <div class="cta-row">
+              <a
+                class="btn-gold"
+                href="https://github.com/nahom-cmyk/Fargo-releases/releases/download/v1.2.0-premium/FarGo-Premium-1.2.0.apk"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M4 20h16" />
+                </svg>
+                Download for Android
+              </a>
+              <div class="btn-meta">
+                <strong>Version 1.2.0</strong> &nbsp;•&nbsp; 99 MB &nbsp;•&nbsp; Direct APK &nbsp;•&nbsp; Free
+              </div>
+              <div class="trust">
+                <span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                  Latest release
+                </span>
+                <span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                  Automatic in-app updates
+                </span>
+                <span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                  Android 7.0+
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider" role="presentation"></div>
+
+        <section class="features" aria-label="What's inside">
+          <article class="feature">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 8 6 4-6 4V8Z" /><rect x="2" y="4" width="20" height="16" rx="3" /></svg>
+            </div>
+            <h3>Live Classes</h3>
+            <p>Join scheduled live sessions with a clean, focused layout made for easy reading.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></svg>
+            </div>
+            <h3>Past Papers &amp; Exams</h3>
+            <p>Practice real past papers and exam-mode questions with instant results.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 4-6" /></svg>
+            </div>
+            <h3>Weekly Progress</h3>
+            <p>See how many tasks you finished this week and stay on pace with your goals.</p>
+          </article>
+          <article class="feature">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>
+            </div>
+            <h3>Always Up to Date</h3>
+            <p>New improvements arrive automatically — no need to reinstall the app.</p>
+          </article>
+        </section>
+
+        <section class="steps" aria-label="How to install">
+          <h2>Get started in 3 steps</h2>
+          <div class="steps-grid">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>Tap “Download for Android”</h4>
+                <p>Your premium APK starts downloading straight to your phone.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>Open the file &amp; allow install</h4>
+                <p>If Android asks, allow “Install unknown apps” for your browser.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>Sign in and start learning</h4>
+                <p>Your account, courses and progress sync automatically.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="premium-note" aria-label="Premium edition">
+          <h2>Everything you need to <span class="shine">top your class.</span></h2>
+          <p>
+            FarGo Premium is the complete FarGo learning experience — built with care,
+            tuned for speed, and updated automatically. One download, everything unlocked.
+          </p>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <span>© FarGo Education · In partnership with Lelije Solutions</span>
+        <nav aria-label="Legal and contact">
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+          <a href="../delete-account.html">Delete account</a>
+          <a href="mailto:info@fargo.et">info@fargo.et</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
